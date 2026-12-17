@@ -1,0 +1,13 @@
+1. Create a folder for your work (e.g., "build") and put your main JAR and all dependency
+# mkdir build
+2. Create an empty subfolder inside it named temp:
+# mkdir temp
+3. Move into temp_folder and extract every JAR file from the parent directory into it.
+# for f in ../*.jar; do jar xf "$f"; done (bash)
+# for %f in (..\*.jar) do jar xf "%f" (cmd)
+4. Delete those signature files inside temp_folder\META-INF\:
+# rm -f META-INF/*.SF META-INF/*.DSA META-INF/*.RSA (bash)
+# del /Q META-INF\*.SF META-INF\*.DSA META-INF\*.RSA (cmd)
+5. Go back up to your main "build" folder and run the jar cvfe command:
+# jar cvfe <MyApp.jar> <com.example.MainClass> -C temp/ . (bash)
+# jar cvfe <MyApp.jar> <com.example.MainClass> -C temp/ . (cmd)
